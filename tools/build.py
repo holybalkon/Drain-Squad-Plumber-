@@ -82,6 +82,7 @@ URL = {
     "sewer-backup": "/sewer-backup.html",
     "emergency-plumbing": "/emergency-plumbing.html",
     "leak-detection": "/leak-detection.html",
+    "plumbing-repairs": "/plumbing-repairs.html",
     "about": "/about.html",
 }
 
@@ -91,7 +92,7 @@ SERVICES = [  # name, description, page key
     ("Sewer line services", "Deep blockages in the main line, handled with the right tools.", "drain-cleaning"),
     ("Sewer backup", "Wastewater coming up? We respond and fix the cause.", "sewer-backup"),
     ("Leaking pipes", "We locate the leak and repair it before it becomes damage.", "leak-detection"),
-    ("Plumbing repairs", "Quality workmanship on jobs of every size.", "leak-detection"),
+    ("Plumbing repairs", "Quality workmanship on jobs of every size.", "plumbing-repairs"),
     ("Emergency plumbing", "When it can’t wait, we’re ready to help.", "emergency-plumbing"),
 ]
 
@@ -138,6 +139,10 @@ DESC = {
         lambda IN: f"Burst pipe, sewer backup or no water? Call {BRAND} for urgent plumbing help{IN}. We explain the problem clearly, plus your options and next steps.",
         lambda IN: f"Burst pipe, sewer backup or no water? Call {BRAND} for urgent plumbing help{IN}. We explain what is wrong, your options and the next steps.",
     ],
+    "plumbing-repairs": [
+        lambda IN: f"Leaking pipe, dripping tap or running toilet? {BRAND} repairs it{IN} with quality workmanship and upfront pricing. Book a free quote or call today.",
+        lambda IN: f"Leaking pipe, dripping tap or running toilet? {BRAND} repairs it{IN} with quality workmanship and upfront pricing.",
+    ],
     "leak-detection": [
         lambda IN: f"Suspect a hidden leak? {BRAND} tracks down the source and repairs it{IN} with as little disruption as possible. Book a free quote or call today.",
         lambda IN: f"Suspect a hidden leak? {BRAND} tracks down the source and repairs it{IN} with as little disruption as possible. Book a free quote today.",
@@ -156,7 +161,7 @@ PAGES = [
         titles=[f"Drain Cleaning{IN} | {BRAND}"],
         h1=f"Drain Cleaning{IN}",
         sub="Slow or blocked drain? We clear it with professional equipment and tell you what caused it.",
-        buttons=["quote"], icon="tool", color="green",
+        buttons=["quote"], icon="tool", photo="svc-drain-cleaning", photo_alt="Drain Squad plumber kneeling by a cleared floor drain with a drain cleaning machine, giving a thumbs up", color="green",
         list_title="Clogs we clear", list_intro="Most clogs get worse, not better. These are the ones we see most often.",
         items=[
             ("Kitchen sinks that drain slowly or not at all", "Grease, food waste and buildup narrow the pipe over time."),
@@ -184,7 +189,7 @@ PAGES = [
         titles=[f"Sewer Backup Help{IN} | {BRAND}"],
         h1=f"Sewer Backup Help{IN}",
         sub="Sewage or bad smells coming up your drains? We clear the blockage and explain how to prevent a repeat.",
-        buttons=["expert_p", "quote"], icon="drop", color="blue",
+        buttons=["expert_p", "quote"], icon="drop", photo="svc-sewer-backup", photo_alt="Drain Squad plumber running with a wrench toward water backing up from a floor drain", color="blue",
         list_title="What causes sewer backups", list_intro="Knowing the cause is how you stop the next one.",
         items=[
             ("Roots in the main line", "They enter old pipes and grow until little can pass."),
@@ -212,7 +217,7 @@ PAGES = [
         titles=[f"Emergency Plumbing{IN} | {BRAND}"],
         h1=f"Emergency Plumbing{IN}",
         sub="Burst pipe, backed-up drain or no water? Call us and we’ll help you stop the damage.",
-        buttons=["expert_p", "quote"], icon="phone", color="green",
+        buttons=["expert_p", "quote"], icon="phone", photo="svc-emergency-plumbing", photo_alt="Drain Squad plumber running with a toolbox and wrench under a flashing emergency light", color="green",
         list_title="Emergencies we handle", list_intro="If water is damaging your home or making daily life impossible, don’t wait.",
         items=[
             ("Burst or leaking pipes", "We locate the leak and work to stop further damage."),
@@ -239,7 +244,7 @@ PAGES = [
         titles=[f"Leak Detection & Repair{IN} | {BRAND}"],
         h1=f"Leak Detection & Repair{IN}",
         sub="Hidden leak? Find it before it causes costly damage.",
-        buttons=["quote"], icon="search", color="blue",
+        buttons=["quote"], icon="search", photo="svc-leaking-pipes", photo_alt="Drain Squad plumber with a flashlight and pipe wrench inspecting water spraying from a cracked pipe", color="blue",
         list_title="Signs you may have a leak", list_intro="Hidden leaks rarely stay hidden for long if you know what to look for.",
         items=[
             ("A sudden jump in your water bill", "Same habits, higher cost."),
@@ -262,6 +267,20 @@ PAGES = [
             ("Can I find a leak myself?", "You can check visible pipes, fixtures and appliances. For a hidden leak, professional help saves guesswork and unnecessary damage."),
             ("Can leak sensors help?", "Smart leak sensors and automatic shut-off valves can warn you early, even when you are away. Ask us if prevention is your goal."),
         ],
+    ),
+    dict(
+        key="plumbing-repairs", name="Plumbing Repairs",
+        titles=[f"Plumbing Repairs{IN} | {BRAND}"],
+        h1=f"Plumbing Repairs{IN}",
+        sub='Dripping tap, running toilet or a pipe that won’t stop leaking? We fix it properly the first time.',
+        buttons=["expert_p", "quote"], icon="tool", color="green", photo="svc-plumbing-repairs", photo_alt='Smiling Drain Squad plumber holding a pipe wrench and leaning on a freshly repaired pipe',
+        list_title='Repairs we handle', list_intro='From small annoyances to bigger problems, we fix the cause, not just the symptom.',
+        items=[('Leaking pipes and fittings', 'Joints, valves and connections repaired or replaced.'), ('Dripping faucets', 'Worn parts replaced so the drip stops for good.'), ('Running or leaking toilets', 'Flappers, fill valves and seals fixed.'), ('Low water pressure', 'We find what is restricting the flow.'), ('Shut-off valves that stick or leak', 'Replaced so you can control your water when it matters.'), ('Noisy or banging pipes', 'Rattles and water hammer traced and fixed.')],
+        over_head='Fixed right. The first time.',
+        over_text='Small plumbing problems rarely stay small. A drip becomes a leak, and a leak becomes water damage. Drain Squad Plumber finds what is wrong, explains your options and the price before we start, and repairs it with quality workmanship.',
+        why=[('Upfront pricing', 'You know the cost before we start.'), ('Quality workmanship', 'Repairs built to last.'), ('Clean and careful', 'We treat your home like our own.')],
+        faq_title='Plumbing repairs: frequently asked questions', faq_intro='Quick answers about plumbing repairs.',
+        faq=[('Is a small drip worth fixing?', 'Yes. A dripping tap wastes water every day and usually means a worn part that will get worse. It is often a quick repair.'), ('Do you repair or replace?', 'We repair when a repair will last. If a part or fixture is past saving, we explain why and give you the options and the price first.'), ('How much does a plumbing repair cost?', 'It depends on the problem and the parts. We explain the price before we start, and you can save $25 on any plumbing or drain repair with our current offer.'), ('What should I do while I wait for the plumber?', 'If something is leaking, close the shut-off valve for that fixture or your home’s main water valve, and move anything that could get wet.')],
     ),
 ]
 
@@ -445,7 +464,7 @@ def footer():
         <h2>Plumbing</h2>
         <ul>
           <li><a href="{URL['leak-detection']}">Leaking pipes</a></li>
-          <li><a href="{URL['leak-detection']}">Plumbing repairs</a></li>
+          <li><a href="{URL['plumbing-repairs']}">Plumbing repairs</a></li>
           <li><a href="{URL['emergency-plumbing']}">Emergency plumbing</a></li>
         </ul>
       </div>
@@ -687,6 +706,16 @@ def build_home():
     return h + "\n\n  " + shared_sections()
 
 
+def svc_art(v):
+    if v.get("photo"):
+        p = v["photo"]
+        return (f'<div class="svc-art svc-art-photo"><img src="img/{p}-800.webp" '
+                f'srcset="img/{p}-480.webp 480w, img/{p}-800.webp 800w" '
+                f'sizes="(max-width: 980px) 360px, 420px" width="800" height="1000" '
+                f'alt="{esc(v["photo_alt"])}" fetchpriority="high" decoding="async"></div>')
+    return f'<div class="svc-art mp-{v["color"]}" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[v["icon"]]}</svg></div>'
+
+
 def service_main(v):
     url = f"{D}{URL[v['key']]}"
     hero = f'''<section class="svc-hero">
@@ -696,7 +725,7 @@ def service_main(v):
         <p class="svc-sub">{esc(v["sub"])}</p>
         <div class="hero-actions">{" ".join(BTN[b] for b in v["buttons"])}</div>
       </div>
-      <div class="svc-art mp-{v["color"]}" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[v["icon"]]}</svg></div>
+      {svc_art(v)}
     </div>
   </section>'''
     body = f'''{hero}
@@ -905,6 +934,9 @@ css += """
 .svc-card,.price-card,.review,.offer,.step{transition:translate .25s ease,box-shadow .25s ease,opacity .7s ease}
 .svc-card:hover,.review:hover,.price-card:hover{translate:0 -6px;box-shadow:0 14px 28px rgba(11,31,68,.18)}
 .offer:hover{translate:0 -4px}
+.offer,.offer.js-reveal{--offer-ease:cubic-bezier(.22,.61,.36,1);transition:translate .6s var(--offer-ease),scale .6s var(--offer-ease),background-color .6s var(--offer-ease),color .6s var(--offer-ease),box-shadow .6s var(--offer-ease),z-index .6s step-end,opacity .7s ease}
+.offer:hover,.offer:focus-within{transition-timing-function:var(--offer-ease),var(--offer-ease),var(--offer-ease),var(--offer-ease),var(--offer-ease),step-start,ease}
+.offer .btn{transition:translate .18s ease,box-shadow .18s ease,background-color .6s var(--offer-ease),color .6s var(--offer-ease)}
 .svc-pic{transition:scale .4s ease}
 .svc-card{overflow:hidden}
 .svc-card:hover .svc-pic{scale:1.05}
@@ -1239,7 +1271,7 @@ Sitemap: {D}/sitemap.xml
 prio = {"/": ("weekly", "1.0")}
 for p in URL.values():
     prio[p] = ("monthly", "0.8") if p != URL["about"] else ("yearly", "0.5")
-urls = ["/"] + [URL[k] for k in ("drain-cleaning", "sewer-backup", "emergency-plumbing", "leak-detection", "about")]
+urls = ["/"] + [URL[k] for k in ("drain-cleaning", "sewer-backup", "emergency-plumbing", "leak-detection", "plumbing-repairs", "about")]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', f"<!-- {BRAND}: sitemap.xml -->",
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for p in urls:
