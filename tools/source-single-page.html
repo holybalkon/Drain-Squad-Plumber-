@@ -490,6 +490,13 @@ html.lb-open{overflow:hidden}
 .promo-hero .btn{margin-top:32px;border-radius:999px;box-shadow:0 4px 0 #0B2A5B}
 .promo-intro{max-width:44rem;margin:0 auto 40px;text-align:center;font-size:1.15rem;color:var(--ink-soft)}
 @media (max-width:560px){.promo-hero{padding:64px 0 60px}}
+/* Map location tabs */
+.map-tabs{display:none}
+.js .map-tabs{display:flex;position:absolute;top:14px;left:14px;z-index:2;gap:8px;flex-wrap:wrap}
+.map-tab{font-family:var(--display);font-weight:800;font-size:1.05rem;line-height:1;padding:.55em 1.1em .5em;border-radius:999px;border:2px solid var(--navy);background:#ffffff;color:#0B2A5B;cursor:pointer;box-shadow:0 3px 0 var(--navy)}
+.map-tab:hover{background:#EDF2F8}
+.map-tab.is-active{background:var(--green);color:#0B2A5B}
+.locate-list dd a{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1659,7 +1666,6 @@ html.lb-open{overflow:hidden}
       </div>
     </div>
     <div class="footer-bottom">
-      <span>License #: <span class="ph">[Number]</span></span>
       <span>© 2026 Drain Squad Plumber. All rights reserved.</span>
       <nav aria-label="Footer">
         <a href="#about">About us</a>

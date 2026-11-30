@@ -10,6 +10,7 @@ import json
 import os
 import re
 import shutil
+import sys
 
 # ───────────────────────── CONFIG: fill these in ─────────────────────────
 CONFIG = dict(
@@ -18,22 +19,26 @@ CONFIG = dict(
     CITY="",                # e.g. "Calgary". Leave empty until known: pages then omit "in <city>"
     GEO_PLACENAME="",       # e.g. "Calgary, Alberta, Canada"  (geo.placename)
     GEO_REGION="",          # e.g. "CA-AB"                      (geo.region)
-    LAT="", LNG="",         # e.g. "51.0447", "-114.0719"       (ICBM)
+    LAT="43.5307487", LNG="-79.6533683",         # e.g. "51.0447", "-114.0719"       (ICBM)
     PHONE_DISPLAY="647-788-2840",       # e.g. "(403) 555-0123"
     PHONE_TEL="+16477882840",           # e.g. "+14035550123"
     EMAIL="info@drainsquadplumbing.ca",   # contact email
     HOURS="",               # e.g. "Mon-Fri 8:00-18:00"
-    ADDRESS_TEXT="",        # one-line address shown on the page
-    ADDRESS_SCHEMA=None,    # e.g. {"streetAddress":"...","addressLocality":"...","addressRegion":"...","postalCode":"...","addressCountry":"CA"}
+    ADDRESS_TEXT="2225 Erin Mills Pkwy, Mississauga, ON L5K 1T9, Canada",        # one-line address shown on the page
+    ADDRESS_SCHEMA={"streetAddress": "2225 Erin Mills Pkwy", "addressLocality": "Mississauga", "addressRegion": "ON", "postalCode": "L5K 1T9", "addressCountry": "CA"},    # e.g. {"streetAddress":"...","addressLocality":"...","addressRegion":"...","postalCode":"...","addressCountry":"CA"}
     SAME_AS=[],             # list of profile URLs (Google Business Profile, Facebook, ...)
     GOOGLE_REVIEWS_URL="",  # link to the Google reviews page
-    MAPS_URL="",            # link to "Get directions"
+    MAPS_URL="",
+    MAP_EMBED_SRC="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2892.6376330162784!2d-79.6533683!3d43.5307487!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b43d9ba85fa09%3A0x2ab8a6a45548902f!2sDrain%20Squad%20Plumber!5e0!3m2!1sen!2sua!4v1796068337700!5m2!1sen!2sua",   # Google Maps > Share > Embed a map: the src of the iframe            # link to "Get directions"
     LICENSE="",             # licence number, if required where you work
     DATE_PUBLISHED="2026-11-20",
     DATE_MODIFIED="2026-11-20",
     LOCALE="en_US",         # Open Graph locale; change to e.g. en_CA when the country is known
 )
 # ─────────────────────────────────────────────────────────────────────────
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import locations  # office addresses, maps and JSON-LD: edit tools/locations.py
 
 C = CONFIG
 D = C["DOMAIN"].rstrip("/")
@@ -398,8 +403,6 @@ def fill(h):
         h = h.replace('<span class="ph">[Hours]</span>', esc(C["HOURS"]))
     if C["ADDRESS_TEXT"]:
         h = h.replace('<span class="ph">[Street address, City, Province/State, Postal code]</span>', esc(C["ADDRESS_TEXT"]))
-    if C["LICENSE"]:
-        h = h.replace('<span class="ph">[Number]</span>', esc(C["LICENSE"]))
     if CITY:
         h = h.replace('<span class="ph">[City]</span>', esc(CITY))
     return h
@@ -436,8 +439,7 @@ def footer():
     if C["EMAIL"]:
         contact.append(f'<p>Email: <a href="mailto:{C["EMAIL"]}">{esc(C["EMAIL"])}</a></p>')
     contact.append(f'<p>Hours: <span class="ph">[Hours]</span></p>')
-    contact.append(f'<p><span class="ph">[Street address, City, Province/State, Postal code]</span></p>')
-    lic = '<p>License #: <span class="ph">[Number]</span></p>'
+    contact.append(f'<p><span class="ph">[Street address, City, Province/State, Postal code]</span></p>')  # filled by fill()
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -470,7 +472,6 @@ def footer():
       </div>
     </div>
     <div class="footer-bottom">
-      {lic}
       <p>© 2026 {BRAND}. All rights reserved.</p>
       <nav aria-label="Footer">
         <a href="{URL['about']}">About us</a>
@@ -512,11 +513,14 @@ def org_node():
         n["telephone"] = C["PHONE_TEL"]
     if C["EMAIL"]:
         n["email"] = C["EMAIL"]
-    if C["ADDRESS_SCHEMA"]:
+    if locations.LOCATIONS:
+        _s = json.loads("{" + locations.schema_block(locations.LOCATIONS) + "}")
+        n["address"], n["location"] = _s["address"], _s["location"]
+    elif C["ADDRESS_SCHEMA"]:
         n["address"] = dict({"@type": "PostalAddress"}, **C["ADDRESS_SCHEMA"])
     if CITY:
         n["areaServed"] = {"@type": "City", "name": CITY}
-    if C["LAT"] and C["LNG"]:
+    if C["LAT"] and C["LNG"] and not locations.LOCATIONS:
         n["geo"] = {"@type": "GeoCoordinates", "latitude": C["LAT"], "longitude": C["LNG"]}
     if C["SAME_AS"]:
         n["sameAs"] = C["SAME_AS"]
@@ -632,7 +636,7 @@ def document(path, title, desc, main_html, graph_obj=None, crumb_name=None, noin
 <script src="script.js" defer></script>
 </body>'''
     doc = f'<!DOCTYPE html>\n<html lang="en" class="no-js">\n{head(path, title, desc, graph_obj, noindex)}\n{body}\n</html>\n'
-    return localize_links(fill(doc))
+    return localize_links(locations.apply(fill(doc)))
 
 
 def localize_links(doc):
@@ -650,6 +654,10 @@ def shared_sections():
         s = rep(s, '<a class="locate-link" href="#">Get directions to Drain Squad Plumber</a>\n      ', "")
     else:
         s = rep(s, 'href="#">Get directions', f'href="{C["MAPS_URL"]}" target="_blank" rel="noopener">Get directions')
+    if C.get("MAP_EMBED_SRC"):
+        s = re.sub(r'(<div class="locate-map" role="region" aria-label="Map">)\s*<!--.*?-->.*?<p class="map-note">.*?</p>',
+                   lambda m: m.group(1) + f'\n      <iframe src="{C["MAP_EMBED_SRC"]}" title="Map showing {BRAND}" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>',
+                   s, count=1, flags=re.S)
     if CITY:
         s = rep(s, 'Find Drain Squad Plumber in <span class="ph">[City]</span>', f"Find Drain Squad Plumber in {esc(CITY)}")
         s = rep(s, 'Serving <span class="ph">[City]</span> and the surrounding area. Call us', f"Serving {esc(CITY)} and the surrounding area. Call us")
@@ -1269,6 +1277,21 @@ document.documentElement.classList.add('js');
       tx = null;
       if (Math.abs(dx) > 50) { lbShow(lbIndex + (dx < 0 ? 1 : -1)); }
     }, { passive: true });
+  }
+  // Map location tabs (Mississauga / Etobicoke)
+  var mapTabs = document.querySelectorAll('.map-tab');
+  if (mapTabs.length) {
+    var mapFrames = document.querySelectorAll('.locate-map iframe');
+    mapTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var i = Number(tab.getAttribute('data-map'));
+        mapTabs.forEach(function (t, k) {
+          t.classList.toggle('is-active', k === i);
+          t.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+        });
+        mapFrames.forEach(function (f, k) { f.hidden = k !== i; });
+      });
+    });
   }
 })();
 """

@@ -89,6 +89,16 @@ document.documentElement.classList.add('js');
     });
   });
 
+  // Reviews carousel arrows (home page only)
+  var revTrack = document.getElementById('reviews-track');
+  document.querySelectorAll('[data-rev-scroll]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!revTrack) { return; }
+      var dir = Number(b.getAttribute('data-rev-scroll'));
+      revTrack.scrollBy({ left: dir * revTrack.clientWidth * 0.9 });
+    });
+  });
+
   // Print a single offer card (home page only)
   function clearPrint() {
     document.querySelectorAll('.offer.printing').forEach(function (el) { el.classList.remove('printing'); });
@@ -310,5 +320,27 @@ document.documentElement.classList.add('js');
       tx = null;
       if (Math.abs(dx) > 50) { lbShow(lbIndex + (dx < 0 ? 1 : -1)); }
     }, { passive: true });
+  }
+  // Map location tabs (Mississauga / Etobicoke)
+  var mapTabs = document.querySelectorAll('.map-tab');
+  if (mapTabs.length) {
+    var mapFrames = document.querySelectorAll('.locate-map iframe');
+    var locRows = document.querySelectorAll('.locate-list [data-loc]');
+    // Show the map and the phone / address / hours of the chosen city only
+    var showLocation = function (i) {
+      mapFrames.forEach(function (f, k) { f.hidden = k !== i; });
+      locRows.forEach(function (r) { r.hidden = Number(r.getAttribute('data-loc')) !== i; });
+    };
+    mapTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var i = Number(tab.getAttribute('data-map'));
+        mapTabs.forEach(function (t, k) {
+          t.classList.toggle('is-active', k === i);
+          t.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+        });
+        showLocation(i);
+      });
+    });
+    showLocation(0);
   }
 })();

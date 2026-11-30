@@ -113,7 +113,105 @@
         ]
       },
       "telephone": "+16477882840",
-      "email": "info@drainsquadplumbing.ca"
+      "email": "info@drainsquadplumbing.ca",
+      "address": [
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "2225 Erin Mills Pkwy",
+          "addressLocality": "Mississauga",
+          "addressRegion": "ON",
+          "postalCode": "L5K 1T9",
+          "addressCountry": "CA"
+        },
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "56 Chauncey Ave",
+          "addressLocality": "Etobicoke",
+          "addressRegion": "ON",
+          "postalCode": "M8Z 2Z4",
+          "addressCountry": "CA"
+        }
+      ],
+      "location": [
+        {
+          "@type": "Place",
+          "name": "Drain Squad Plumber, Mississauga",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "2225 Erin Mills Pkwy",
+            "addressLocality": "Mississauga",
+            "addressRegion": "ON",
+            "postalCode": "L5K 1T9",
+            "addressCountry": "CA"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 43.5307487,
+            "longitude": -79.6533683
+          },
+          "telephone": "+16477882840",
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "17:00"
+            }
+          ]
+        },
+        {
+          "@type": "Place",
+          "name": "Drain Squad Plumber, Etobicoke",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "56 Chauncey Ave",
+            "addressLocality": "Etobicoke",
+            "addressRegion": "ON",
+            "postalCode": "M8Z 2Z4",
+            "addressCountry": "CA"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 43.6371653,
+            "longitude": -79.5266136
+          },
+          "telephone": "+16472005841",
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday"
+              ],
+              "opens": "07:00",
+              "closes": "21:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Tuesday",
+                "Wednesday",
+                "Thursday"
+              ],
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Friday"
+              ],
+              "opens": "06:30",
+              "closes": "21:00"
+            }
+          ]
+        }
+      ]
     },
     {
       "@type": "WebPage",
@@ -274,7 +372,8 @@
           <a href="tel:+16477882840">647-788-2840</a>
         </p>
         <p class="contact-email">Email: <a href="mailto:info@drainsquadplumbing.ca">info@drainsquadplumbing.ca</a></p>
-        <p class="contact-hours">Hours: <span class="ph">[Hours]</span></p>
+        <p class="contact-hours">Mississauga hours: Mon–Fri 9 am–5 pm. Closed Sat–Sun.</p>
+        <p class="contact-hours">Etobicoke hours: Mon 7 am–9 pm; Tue–Thu 6 am–9 pm; Fri 6:30 am–9 pm. Closed Sat–Sun.</p>
       </div>
       <div class="form-card">
         <form id="lead-form" novalidate>
@@ -319,24 +418,21 @@
     <div class="locate-info">
       <h2 class="display" id="loc-title">Find Drain Squad Plumber</h2>
       <p class="locate-lead">Serving the surrounding area. <a href="tel:+16477882840">Call us</a> or book online and we’ll take it from there.</p>
+      <div class="map-tabs" role="group" aria-label="Choose a location"><button type="button" class="map-tab is-active" aria-pressed="true" data-map="0">Mississauga</button><button type="button" class="map-tab" aria-pressed="false" data-map="1">Etobicoke</button></div>
       <dl class="locate-list">
-        <div><dt>Phone</dt><dd><a href="tel:+16477882840">647-788-2840</a></dd></div>
-        <div><dt>Address</dt><dd><span class="ph">[Street address, City, Province/State, Postal code]</span></dd></div>
+        <div data-loc="0"><dt>Mississauga phone</dt><dd><a href="tel:+16477882840">647-788-2840</a></dd></div>
+        <div data-loc="0"><dt>Mississauga address</dt><dd>2225 Erin Mills Pkwy, Mississauga, ON L5K 1T9, Canada <a href="https://www.google.com/maps/search/?api=1&query=2225+Erin+Mills+Pkwy%2C+Mississauga%2C+ON+L5K+1T9%2C+Canada" target="_blank" rel="noopener">Directions</a></dd></div>
+        <div data-loc="0"><dt>Mississauga hours</dt><dd>Mon–Fri 9 am–5 pm. Closed Sat–Sun.</dd></div>
+        <div data-loc="1"><dt>Etobicoke phone</dt><dd><a href="tel:+16472005841">647-200-5841</a></dd></div>
+        <div data-loc="1"><dt>Etobicoke address</dt><dd>56 Chauncey Ave, Etobicoke, ON M8Z 2Z4, Canada <a href="https://www.google.com/maps/search/?api=1&query=56+Chauncey+Ave%2C+Etobicoke%2C+ON+M8Z+2Z4%2C+Canada" target="_blank" rel="noopener">Directions</a></dd></div>
+        <div data-loc="1"><dt>Etobicoke hours</dt><dd>Mon 7 am–9 pm; Tue–Thu 6 am–9 pm; Fri 6:30 am–9 pm. Closed Sat–Sun.</dd></div>
         <div><dt>Email</dt><dd><a href="mailto:info@drainsquadplumbing.ca">info@drainsquadplumbing.ca</a></dd></div>
-        <div><dt>Hours</dt><dd><span class="ph">[Hours]</span></dd></div>
       </dl>
       <a class="btn btn-primary" href="#contact">Book Free Quote</a>
     </div>
-    <div class="locate-map" role="region" aria-label="Map">
-      <!-- Replace this SVG and the note below with your Google Maps embed: Google Maps > Share > Embed a map > copy the <iframe> code. -->
-      <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <rect width="600" height="560" fill="#E8F1E2"/>
-        <path d="M-20 120C120 60 220 190 340 140S520 40 640 100" fill="none" stroke="#A8D2F0" stroke-width="34" stroke-linecap="round"/>
-        <g fill="#F3EFE4"><rect x="40" y="260" width="150" height="110" rx="6"/><rect x="230" y="300" width="120" height="150" rx="6"/><rect x="400" y="250" width="160" height="120" rx="6"/><rect x="60" y="420" width="130" height="100" rx="6"/><rect x="410" y="410" width="140" height="110" rx="6"/></g>
-        <g stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"><path d="M-10 230H610"/><path d="M210 -10V570"/><path d="M380 200V570"/><path d="M-10 390H610"/></g>
-        <g transform="translate(210 230)"><path d="M0 0C-18-22-26-36-26-50a26 26 0 1 1 52 0C26-36 18-22 0 0z" fill="#D6453D"/><circle cx="0" cy="-50" r="9" fill="#fff"/></g>
-      </svg>
-      <p class="map-note"><span class="ph">[Google Map embed goes here]</span></p>
+    <div class="locate-map" role="region" aria-label="Maps of our locations">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2892.6376330162784!2d-79.6533683!3d43.5307487!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b43d9ba85fa09%3A0x2ab8a6a45548902f!2sDrain%20Squad%20Plumber!5e0!3m2!1sen!2sua!4v1796068337700!5m2!1sen!2sua" title="Map showing Drain Squad Plumber in Mississauga: 2225 Erin Mills Pkwy, Mississauga, ON L5K 1T9, Canada" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2887.528800881585!2d-79.52661359999999!3d43.63716529999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b376eff73e04d%3A0x6a14911e6921726c!2sDrain%20Squad%20Plumber!5e0!3m2!1sen!2sua!4v1796068385809!5m2!1sen!2sua" title="Map showing Drain Squad Plumber in Etobicoke: 56 Chauncey Ave, Etobicoke, ON M8Z 2Z4, Canada" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
     </div>
   </section>
 
@@ -353,7 +449,7 @@
       </div>
       <div class="footer-contact">
         <h2>Contact</h2>
-        <p>Call <a href="tel:+16477882840">647-788-2840</a></p><p>Email: <a href="mailto:info@drainsquadplumbing.ca">info@drainsquadplumbing.ca</a></p><p>Hours: <span class="ph">[Hours]</span></p><p><span class="ph">[Street address, City, Province/State, Postal code]</span></p>
+        <p>Call <a href="tel:+16477882840">647-788-2840</a> (Mississauga) · <a href="tel:+16472005841">647-200-5841</a> (Etobicoke)</p><p>Email: <a href="mailto:info@drainsquadplumbing.ca">info@drainsquadplumbing.ca</a></p><p>Mississauga hours: Mon–Fri 9 am–5 pm. Closed Sat–Sun.</p><p>Etobicoke hours: Mon 7 am–9 pm; Tue–Thu 6 am–9 pm; Fri 6:30 am–9 pm. Closed Sat–Sun.</p><p>Mississauga: 2225 Erin Mills Pkwy, Mississauga, ON L5K 1T9, Canada</p><p>Etobicoke: 56 Chauncey Ave, Etobicoke, ON M8Z 2Z4, Canada</p>
       </div>
       <div>
         <h2>Drains &amp; Sewers</h2>
@@ -374,7 +470,6 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>License #: <span class="ph">[Number]</span></p>
       <p>© 2026 Drain Squad Plumber. All rights reserved.</p>
       <nav aria-label="Footer">
         <a href="about.html">About us</a>
