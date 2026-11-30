@@ -1,0 +1,3 @@
+# Original photos and illustrations: sources for tools/make_*_photos.py, not part of the site
+source/
+__pycache__/

@@ -286,7 +286,7 @@ PAGES = [
 
 HOME_FAQ = [
     ("What services does Drain Squad Plumber offer?", "We specialize in drain cleaning, clogged drains, sewer line services and plumbing repairs, including leaking pipes, sewer backups and emergency plumbing. If you’re not sure what you need, tell us what’s going on and we’ll help you work it out."),
-    ("How much do your services cost?", "Every job is different, so the prices on this page are estimated ranges. We explain your options and the price before we start. You can request a free estimate online or by phone."),
+    ("How much do your services cost?", "Every job is different, so the prices on our Promotions page are estimated ranges. We explain your options and the price before we start. You can request a free estimate online or by phone."),
     ("Do you offer payment plans?", "Ask us about monthly payment options that let you spread the cost over time. See “How payment plans work” above for the steps."),
     ("What should I do if I have a sewer backup or a plumbing emergency?", "Call us right away. Our team can help with emergency plumbing and sewer backups, and we’ll explain the next steps and what to expect."),
     ("Which areas do you serve?",
@@ -406,7 +406,7 @@ def fill(h):
 
 
 # ───────────────────────── shared chrome ─────────────────────────
-NAV = [("Services", "/#services"), ("Pricing", "/#pricing"), ("Why us", "/#why"),
+NAV = [("Services", "/#services"), ("Promotions", "/promotions.html"), ("Why us", "/#why"),
        ("Reviews", "/#reviews"), ("Areas", "/#areas"), ("About", URL["about"])]
 
 DEFS = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'
@@ -474,6 +474,7 @@ def footer():
       <p>© 2026 {BRAND}. All rights reserved.</p>
       <nav aria-label="Footer">
         <a href="{URL['about']}">About us</a>
+        <a href="/gallery.html">Photo gallery</a>
       </nav>
     </div>
   </div>
@@ -988,7 +989,7 @@ document.documentElement.classList.add('js');
   }
 
   // Scroll reveal with a small stagger between siblings
-  var revealSel = '.sec-head, .offers-head, .why-head, .team-head, .svc-card, .price-card, .price-note, .offer, ' +
+  var revealSel = '.sec-head, .offers-head, .why-head, .team-head, .gallery-item, .work-cta, .svc-card, .price-card, .price-note, .offer, ' +
     '.how-panel, .step, .review, .gsummary, .form-card, .faq-item, .locate-info, .paybar-text, .paybar-cta, .chips li';
   var targets = document.querySelectorAll(revealSel);
   if (!reduceMotion && 'IntersectionObserver' in window) {
@@ -1202,6 +1203,72 @@ document.documentElement.classList.add('js');
         btn.textContent = 'Send request';
       });
     });
+  }
+  // Photo gallery lightbox (gallery page only): opens in the same tab, arrows / swipe / keyboard to browse
+  var galLinks = Array.prototype.slice.call(document.querySelectorAll('.gallery-masonry a'));
+  if (galLinks.length && typeof HTMLDialogElement === 'function') {
+    var lb = document.createElement('dialog');
+    lb.className = 'lightbox';
+    lb.setAttribute('aria-label', 'Photo viewer');
+    lb.innerHTML =
+      '<div class="lb-stage">' +
+      '<button type="button" class="lb-btn lb-close" aria-label="Close photo viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<button type="button" class="lb-btn lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<button type="button" class="lb-btn lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
+      '<figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption></figure>' +
+      '</div>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector('.lb-img');
+    var lbCap = lb.querySelector('.lb-cap');
+    var lbIndex = 0, lastFocus = null;
+
+    function lbShow(i) {
+      lbIndex = (i + galLinks.length) % galLinks.length;
+      var a = galLinks[lbIndex];
+      var thumb = a.querySelector('img');
+      var cap = a.querySelector('figcaption');
+      lbImg.src = a.getAttribute('href');
+      lbImg.alt = thumb ? thumb.alt : '';
+      lbCap.textContent = (cap ? cap.textContent : '') + '  ·  ' + (lbIndex + 1) + ' / ' + galLinks.length;
+      [lbIndex + 1, lbIndex - 1].forEach(function (n) {
+        var pre = new Image();
+        pre.src = galLinks[(n + galLinks.length) % galLinks.length].getAttribute('href');
+      });
+    }
+    galLinks.forEach(function (a, i) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) { return; }
+        e.preventDefault();
+        lastFocus = a;
+        lbShow(i);
+        lb.showModal();
+        document.documentElement.classList.add('lb-open');
+      });
+    });
+    lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
+    lb.querySelector('.lb-prev').addEventListener('click', function () { lbShow(lbIndex - 1); });
+    lb.querySelector('.lb-next').addEventListener('click', function () { lbShow(lbIndex + 1); });
+    lb.addEventListener('click', function (e) {
+      // click on the dark area (not the image or a button) closes
+      if (e.target === lb || e.target.classList.contains('lb-stage') || e.target.classList.contains('lb-fig')) { lb.close(); }
+    });
+    lb.addEventListener('close', function () {
+      document.documentElement.classList.remove('lb-open');
+      lbImg.removeAttribute('src');
+      if (lastFocus) { lastFocus.focus(); }
+    });
+    lb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); lbShow(lbIndex - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); lbShow(lbIndex + 1); }
+    });
+    var tx = null;
+    lb.addEventListener('touchstart', function (e) { tx = e.changedTouches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (tx === null) { return; }
+      var dx = e.changedTouches[0].clientX - tx;
+      tx = null;
+      if (Math.abs(dx) > 50) { lbShow(lbIndex + (dx < 0 ? 1 : -1)); }
+    }, { passive: true });
   }
 })();
 """

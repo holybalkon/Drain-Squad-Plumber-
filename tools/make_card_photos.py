@@ -21,7 +21,7 @@ RATIO = 4 / 5
 WIDTHS = (480, 800)
 
 for prefix, name in MAP.items():
-    src = glob.glob(os.path.join(ROOT, prefix + "*.jpg"))[0]
+    src = glob.glob(os.path.join(ROOT, "source", "illustrations", prefix + "*.jpg"))[0]
     im = Image.open(src).convert("RGB")
     w, h = im.size
     nh = round(w / RATIO)
