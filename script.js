@@ -180,6 +180,11 @@ document.documentElement.classList.add('js');
       wrap.classList.add('is-open');
       btn.setAttribute('aria-expanded', 'true');
       setActive(sel.selectedIndex < 0 ? 0 : sel.selectedIndex);
+      // Keep the whole list above the sticky mobile call bar / bottom of the screen
+      var bar = document.querySelector('.mobile-bar');
+      var barH = bar && getComputedStyle(bar).display !== 'none' ? bar.offsetHeight : 0;
+      var overflow = list.getBoundingClientRect().bottom - (window.innerHeight - barH - 12);
+      if (overflow > 0) { window.scrollBy({ top: overflow, behavior: reduceMotion ? 'auto' : 'smooth' }); }
     }
     function close() {
       wrap.classList.remove('is-open');
