@@ -188,7 +188,7 @@ h1,h2,h3,p{margin:0}
 .svc-cards.c4 .svc-card{--panel:#12335F;--ink:#ffffff;--ink-soft:#DCE9FA;--link:#ffffff;box-shadow:none;margin-bottom:0}
 .svc-cards.c3 .svc-card{--panel:#6BBF1F;--ink:#0B2A5B;--ink-soft:#14304F;--link:#0B2A5B;box-shadow:0 9px 0 var(--navy)}
 .svc-cards.c3 .svc-link{text-decoration-color:var(--navy)}
-.svc-card:focus-within{outline:3px solid var(--link);outline-offset:3px}
+.svc-card:has(:focus-visible){outline:3px solid var(--link);outline-offset:3px}
 .svc-pic{display:block;width:100%;height:auto;aspect-ratio:8/5;border-bottom:5px solid var(--navy)}
 .svc-photo{aspect-ratio:4/5;object-fit:cover;object-position:center;background:var(--bg-alt)}
 .svc-body{display:flex;flex-direction:column;flex:1;padding:20px 22px 24px}
@@ -714,3 +714,6 @@ html.lb-open{overflow:hidden}
 
 .svc-work + .svc-photos{padding-top:0}
 .svc-work .gallery-item{border-color:var(--navy)}
+/* Service pages: no single-word last lines in headings and sub-headings */
+.svc-hero h1,.svc-sub,.svc-list .sec-head h2,.svc-list .sec-head p,.svc-work .sec-head h2,.svc-work .sec-head p,.svc-over h2,.svc-why h3,main:has(.svc-hero) .faq .sec-head h2,main:has(.svc-hero) .faq .sec-head p{text-wrap:balance}
+.svc-over .lead,.svc-why p,.rows.two span{text-wrap:pretty}
