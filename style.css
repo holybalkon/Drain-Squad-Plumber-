@@ -372,7 +372,8 @@ h1,h2,h3,p{margin:0}
 /* Footer */
 .site-footer{background:var(--navy-deep);color:var(--on-navy);padding:64px 0 32px}
 .site-footer .brand{color:var(--on-navy)}
-.site-footer .brand .logo-art{height:104px;padding:8px 14px;border-radius:14px}
+.site-footer .brand .logo-art{height:150px;max-width:100%;padding:10px 18px;border-radius:16px}
+@media (max-width:560px){.site-footer .brand .logo-art{height:120px}}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
 .footer-tagline{margin-top:16px;color:var(--on-navy-soft);max-width:18em}
 .site-footer h2{font-family:var(--display);font-weight:800;font-size:1.4rem;margin-bottom:12px}
