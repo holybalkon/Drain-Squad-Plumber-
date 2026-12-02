@@ -109,6 +109,61 @@ document.documentElement.classList.add('js');
     });
   });
 
+  // Reviews: custom horizontal scrollbar (same look on desktop and mobile)
+  if (revTrack) {
+    var bar = document.createElement('div');
+    bar.className = 'rev-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    var thumb = document.createElement('div');
+    thumb.className = 'rev-thumb';
+    bar.appendChild(thumb);
+    revTrack.parentNode.appendChild(bar);
+
+    var syncBar = function () {
+      var max = revTrack.scrollWidth - revTrack.clientWidth;
+      bar.hidden = max <= 1;
+      if (bar.hidden) { return; }
+      var inner = bar.clientWidth;
+      var w = Math.max(48, inner * revTrack.clientWidth / revTrack.scrollWidth);
+      thumb.style.width = w + 'px';
+      thumb.style.left = ((inner - w) * revTrack.scrollLeft / max) + 'px';
+    };
+    var setFromX = function (x, grab) {
+      var rect = bar.getBoundingClientRect();
+      var w = thumb.offsetWidth;
+      var pos = Math.min(Math.max(x - rect.left - grab, 0), rect.width - w);
+      var max = revTrack.scrollWidth - revTrack.clientWidth;
+      var prev = revTrack.style.scrollBehavior;
+      revTrack.style.scrollBehavior = 'auto';
+      revTrack.style.scrollSnapType = 'none';
+      revTrack.scrollLeft = (rect.width - w) ? max * pos / (rect.width - w) : 0;
+      revTrack.style.scrollBehavior = prev;
+    };
+    var grabX = 0;
+    bar.addEventListener('pointerdown', function (e) {
+      var t = thumb.getBoundingClientRect();
+      grabX = (e.target === thumb) ? e.clientX - t.left : t.width / 2;
+      bar.classList.add('is-drag');
+      bar.setPointerCapture(e.pointerId);
+      setFromX(e.clientX, grabX);
+      e.preventDefault();
+    });
+    bar.addEventListener('pointermove', function (e) {
+      if (bar.classList.contains('is-drag')) { setFromX(e.clientX, grabX); }
+    });
+    var endDrag = function () {
+      bar.classList.remove('is-drag');
+      revTrack.style.scrollSnapType = '';
+    };
+    bar.addEventListener('pointerup', endDrag);
+    bar.addEventListener('pointercancel', endDrag);
+
+    revTrack.addEventListener('scroll', syncBar, { passive: true });
+    window.addEventListener('resize', syncBar);
+    window.addEventListener('load', syncBar);
+    syncBar();
+  }
+
   // Reviews: clamp long text and add a "Read more" toggle
   function setupReadMore() {
     document.querySelectorAll('.rev-text').forEach(function (p) {

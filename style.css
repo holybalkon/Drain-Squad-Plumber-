@@ -647,8 +647,14 @@ html.lb-open{overflow:hidden}
 .grev-word{width:110px;height:auto;margin-top:2px}
 .grev-sum .gsum-split{font-size:.8rem;margin-top:2px}
 .grev-carousel{position:relative;min-width:0}
-.grev .reviews-grid{gap:14px;padding:6px 2px 8px;margin:0;scrollbar-width:none}
+.grev .reviews-grid{gap:14px;padding:6px 2px 8px;margin:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .grev .reviews-grid::-webkit-scrollbar{display:none}
+/* custom scrollbar: identical on desktop and mobile (built in script.js) */
+.rev-bar{position:relative;height:16px;margin-top:10px;background:var(--bg-alt);border-radius:999px;cursor:pointer;touch-action:none}
+.rev-thumb{position:absolute;top:0;bottom:0;left:0;min-width:48px;background:var(--green);border-radius:999px;cursor:grab;touch-action:none}
+.rev-thumb:hover,.rev-bar.is-drag .rev-thumb{background:var(--green-hover)}
+.rev-bar.is-drag .rev-thumb{cursor:grabbing}
+.rev-bar[hidden]{display:none}
 .grev .reviews-grid .review,.grev .review.js-reveal.is-visible{margin:0}
 .grev .reviews-grid .review{flex:0 0 calc((100% - 28px)/3);gap:10px;background:#F2F2F2;border:0;border-radius:12px;padding:16px;scroll-snap-align:start}
 .grev .reviews-grid{overflow-y:hidden}
@@ -675,8 +681,8 @@ html.lb-open{overflow:hidden}
 .grev-arrow{position:absolute;top:140px;z-index:2;display:grid;place-items:center;width:36px;height:36px;margin-top:-18px;border:0;border-radius:50%;background:#fff;color:#333;box-shadow:0 2px 8px rgba(0,0,0,.28);cursor:pointer}
 .grev-arrow:hover,.grev-arrow:focus-visible{background:#f2f2f2}
 .grev-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.grev-prev{left:-14px}
-.grev-next{right:-14px}
+/* horizontal scrollbar replaces the arrow buttons */
+.grev-arrow{display:none}
 @media (max-width:980px){
   .grev{grid-template-columns:1fr}
   .grev-sum{padding-top:0}
@@ -684,11 +690,6 @@ html.lb-open{overflow:hidden}
 }
 @media (max-width:620px){
   .grev .reviews-grid .review{flex-basis:86%}
-  /* arrows sit below the cards so they never cover the text */
-  .grev-carousel{padding-bottom:56px}
-  .grev-arrow{top:auto;bottom:0;margin-top:0;width:44px;height:44px;border:1px solid #d6d6d6;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-  .grev-prev{left:calc(50% - 52px);right:auto}
-  .grev-next{left:calc(50% + 8px);right:auto}
 }
 
 /* 100px vertical spacing between blocks (tablet and up) */
