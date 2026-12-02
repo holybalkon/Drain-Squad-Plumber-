@@ -684,18 +684,24 @@ html.lb-open{overflow:hidden}
 }
 @media (max-width:620px){
   .grev .reviews-grid .review{flex-basis:86%}
-  .grev-prev{left:-6px}
-  .grev-next{right:-6px}
+  /* arrows sit below the cards so they never cover the text */
+  .grev-carousel{padding-bottom:56px}
+  .grev-arrow{top:auto;bottom:0;margin-top:0;width:44px;height:44px;border:1px solid #d6d6d6;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .grev-prev{left:calc(50% - 52px);right:auto}
+  .grev-next{left:calc(50% + 8px);right:auto}
 }
 
-/* Desktop (1440): 100px vertical spacing for all blocks */
-@media (min-width:1200px){
-  .hero{padding:100px 0}
+/* 100px vertical spacing between blocks (tablet and up) */
+@media (min-width:561px){
   .section,.why{padding:100px 0}
   .work{padding-bottom:100px}
   /* adjacent blocks with the same background: single 100px gap, not 200px */
   .services + .offers,
   #reviews + .areas{padding-top:0}
+}
+/* Desktop (1440) */
+@media (min-width:1200px){
+  .hero{padding:100px 0}
   .contact{padding:140px 0 100px}
   .site-footer{padding-top:100px}
 }
