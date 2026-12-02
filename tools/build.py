@@ -997,7 +997,7 @@ document.documentElement.classList.add('js');
   }
 
   // Scroll reveal with a small stagger between siblings
-  var revealSel = '.sec-head, .offers-head, .why-head, .team-head, .gallery-item, .work-cta, .svc-card, .price-card, .price-note, .offer, ' +
+  var revealSel = '.sec-head, .offers-head, .why-head, .team-head, .gallery-item, .area-card, .svc-card, .price-card, .price-note, .offer, ' +
     '.how-panel, .step, .review, .gsummary, .form-card, .faq-item, .locate-info, .paybar-text, .paybar-cta, .chips li';
   var targets = document.querySelectorAll(revealSel);
   if (!reduceMotion && 'IntersectionObserver' in window) {
@@ -1042,6 +1042,16 @@ document.documentElement.classList.add('js');
     btn.addEventListener('click', function () {
       var open = item.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        // accordion: opening one answer closes the others in the same list
+        var list = item.closest('.faq-list') || document;
+        list.querySelectorAll('.faq-item.is-open').forEach(function (other) {
+          if (other === item) { return; }
+          other.classList.remove('is-open');
+          var ob = other.querySelector('.faq-trigger');
+          if (ob) { ob.setAttribute('aria-expanded', 'false'); }
+        });
+      }
     });
   });
 

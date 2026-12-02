@@ -36,6 +36,16 @@ for i, fn in enumerate(ALL, 1):
         c.save(out, "WEBP", quality=78, method=6)
         print(out, c.size, os.path.getsize(out) // 1024, "KB")
 
+
+# "Areas we serve" cards (4:3 landscape): area-<city>-700.webp / -1200.webp
+AREAS = [("area-mississauga", "IMG_2245.JPG"), ("area-etobicoke", "IMG_2253.JPG")]  # NOTE: area-etobicoke-*.webp now come from img/The_Queensway_–_Humber_Bay_2024.jpg (centre-cropped 4:3); don't re-run for this entry
+for name, fn in AREAS:
+    im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, fn))).convert("RGB")
+    for tw in (700, 1200):
+        out = os.path.join(IMG, f"{name}-{tw}.webp")
+        im.resize((tw, round(tw * 3 / 4)), Image.LANCZOS).save(out, "WEBP", quality=78, method=6)
+        print(out, os.path.getsize(out) // 1024, "KB")
+
 WIDTHS = {"work-1": (480, 800, 1200)}
 DEFAULT_WIDTHS = (480, 800)
 

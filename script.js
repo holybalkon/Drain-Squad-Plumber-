@@ -30,8 +30,8 @@ document.documentElement.classList.add('js');
   }
 
   // Scroll reveal with a small stagger between siblings
-  var revealSel = '.sec-head, .offers-head, .why-head, .team-head, .gallery-item, .work-cta, .svc-card, .price-card, .price-note, .offer, ' +
-    '.how-panel, .step, .review, .gsummary, .form-card, .faq-item, .locate-info, .paybar-text, .paybar-cta, .chips li';
+  var revealSel = '.sec-head, .offers-head, .why-head, .team-head, .gallery-item, .area-card, .svc-card, .price-card, .price-note, .offer, ' +
+    '.how-panel, .step, .review, .grev-sum, .form-card, .faq-item, .locate-info, .paybar-text, .paybar-cta, .chips li';
   var targets = document.querySelectorAll(revealSel);
   if (!reduceMotion && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -75,6 +75,16 @@ document.documentElement.classList.add('js');
     btn.addEventListener('click', function () {
       var open = item.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        // accordion: opening one answer closes the others in the same list
+        var list = item.closest('.faq-list') || document;
+        list.querySelectorAll('.faq-item.is-open').forEach(function (other) {
+          if (other === item) { return; }
+          other.classList.remove('is-open');
+          var ob = other.querySelector('.faq-trigger');
+          if (ob) { ob.setAttribute('aria-expanded', 'false'); }
+        });
+      }
     });
   });
 
@@ -97,6 +107,42 @@ document.documentElement.classList.add('js');
       var dir = Number(b.getAttribute('data-rev-scroll'));
       revTrack.scrollBy({ left: dir * revTrack.clientWidth * 0.9 });
     });
+  });
+
+  // Reviews: clamp long text and add a "Read more" toggle
+  function setupReadMore() {
+    document.querySelectorAll('.rev-text').forEach(function (p) {
+      var btn = p.parentNode.querySelector('.rev-more');
+      if (p.dataset.expanded === '1') { return; }
+      p.classList.add('is-clamped');
+      var overflows = p.scrollHeight > p.clientHeight + 1;
+      if (!overflows) {
+        p.classList.remove('is-clamped');
+        if (btn) { btn.remove(); }
+        return;
+      }
+      if (btn) { return; }
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rev-more';
+      btn.textContent = 'Read more';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', function () {
+        var open = p.dataset.expanded === '1';
+        p.dataset.expanded = open ? '0' : '1';
+        p.classList.toggle('is-clamped', open);
+        btn.textContent = open ? 'Read more' : 'Show less';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      });
+      p.parentNode.appendChild(btn);
+    });
+  }
+  setupReadMore();
+  window.addEventListener('load', setupReadMore);
+  var rmTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(rmTimer);
+    rmTimer = setTimeout(setupReadMore, 150);
   });
 
   // Print a single offer card (home page only)
