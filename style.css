@@ -707,3 +707,7 @@ html.lb-open{overflow:hidden}
   .contact{padding:140px 0 100px}
   .site-footer{padding-top:100px}
 }
+/* Service pages: real job photos */
+.svc-list + .svc-work{padding-top:0}
+.svc-work .work-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:8px}
+.svc-work .sec-head{margin-bottom:24px}
