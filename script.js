@@ -336,23 +336,55 @@ document.documentElement.classList.add('js');
     var status = document.getElementById('form-status');
     var btn = form.querySelector('button[type="submit"]');
 
-    // TODO: replace with the real form endpoint (CRM, email service or webhook).
-    function sendRequest(data) {
-      return new Promise(function (resolve) { setTimeout(resolve, 400); });
+    var CONFIG = {
+      ENDPOINT_URL: '/api/send-email', // served by server.js (same domain)
+      MOCK_MODE: false
+    };
+
+    function sendRequest(payload) {
+      if (CONFIG.MOCK_MODE) {
+        return new Promise(function (resolve) {
+          setTimeout(function () { console.log('Form payload ready for Brevo:', payload); resolve(); }, 800);
+        });
+      }
+      return fetch(CONFIG.ENDPOINT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (!res.ok) { throw new Error('Server responded with status ' + res.status); }
+      });
     }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var fd = new FormData(form);
+      if (fd.get('_gotcha')) { return; } // bot caught by honeypot
       if (!form.checkValidity()) { form.reportValidity(); return; }
+      var payload = {
+        name: String(fd.get('name') || '').trim(),
+        phone: String(fd.get('phone') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        service: fd.get('service') || 'General Inquiry',
+        message: String(fd.get('message') || '').trim() || 'No additional details provided.',
+        pageUrl: window.location.href,
+        submittedAt: new Date().toISOString()
+      };
+      if (!payload.name || !payload.phone || !payload.email) {
+        status.className = 'form-status err';
+        status.textContent = 'Please fill in all required fields (Name, Phone, Email).';
+        return;
+      }
       btn.disabled = true;
       btn.textContent = 'Sending…';
       status.className = 'form-status';
       status.textContent = '';
-      sendRequest(new FormData(form)).then(function () {
+      sendRequest(payload).then(function () {
         form.reset();
         status.className = 'form-status ok';
         status.textContent = 'Got it! We’ve received your request and will be in touch shortly.';
-      }).catch(function () {
+      }).catch(function (err) {
+        console.error('Submission error:', err);
         status.className = 'form-status err';
         status.textContent = 'Something went wrong. Please try again or call us.';
       }).then(function () {

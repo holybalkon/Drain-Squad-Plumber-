@@ -365,6 +365,7 @@ h1,h2,h3,p{margin:0}
 .field textarea{min-height:120px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--link);outline-offset:1px;border-color:var(--link)}
 .form-card .btn{width:100%}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 .form-status{margin-top:16px;min-height:1.5em;font-weight:600}
 .form-status.ok{padding-left:12px;border-left:4px solid var(--green)}
 .form-status.err{padding-left:12px;border-left:4px solid #D6453D}
