@@ -15,4 +15,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://www.example.com/sitemap.xml
+Sitemap: https://drainsquadplumbing.ca/sitemap.xml

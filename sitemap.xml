@@ -2,73 +2,73 @@
 <!-- Drain Squad Plumber: sitemap.xml -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.example.com/</loc>
+    <loc>https://drainsquadplumbing.ca/</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.example.com/drain-cleaning.html</loc>
+    <loc>https://drainsquadplumbing.ca/drain-cleaning.html</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.example.com/clogged-drains.html</loc>
+    <loc>https://drainsquadplumbing.ca/clogged-drains.html</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.example.com/sewer-line.html</loc>
+    <loc>https://drainsquadplumbing.ca/sewer-line.html</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.example.com/sewer-backup.html</loc>
+    <loc>https://drainsquadplumbing.ca/sewer-backup.html</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.example.com/emergency-plumbing.html</loc>
+    <loc>https://drainsquadplumbing.ca/emergency-plumbing.html</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.example.com/leak-detection.html</loc>
+    <loc>https://drainsquadplumbing.ca/leak-detection.html</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.example.com/plumbing-repairs.html</loc>
+    <loc>https://drainsquadplumbing.ca/plumbing-repairs.html</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.example.com/about.html</loc>
+    <loc>https://drainsquadplumbing.ca/about.html</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.example.com/gallery.html</loc>
+    <loc>https://drainsquadplumbing.ca/gallery.html</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.example.com/promotions.html</loc>
+    <loc>https://drainsquadplumbing.ca/promotions.html</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.example.com/payment-plan.html</loc>
+    <loc>https://drainsquadplumbing.ca/payment-plan.html</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

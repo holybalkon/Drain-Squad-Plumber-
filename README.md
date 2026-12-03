@@ -38,7 +38,7 @@ tools/                      build.py (генерація), qa.py (перевір
 
 ## Перед запуском: що заповнити
 
-1. **Домен.** Зараз скрізь `https://www.example.com`. Або глобальна заміна по всій папці, або `DOMAIN` у `tools/build.py` і запуск `python3 tools/build.py`.
+1. **Домен.** Канонічний домен: `https://drainsquadplumbing.ca` (без www), він прописаний скрізь. Щоб змінити, оновіть `DOMAIN` у `tools/build.py` і запустіть `python tools/build.py`.
 2. **Конфіг у `tools/build.py`.** `CITY`, `PHONE_DISPLAY`/`PHONE_TEL`, `HOURS`, `ADDRESS_TEXT` та `ADDRESS_SCHEMA`, `GEO_*`/`LAT`/`LNG`, `SAME_AS` (профіль Google Business тощо), `GOOGLE_REVIEWS_URL`, `MAPS_URL`, `LICENSE`, `LOCALE`. Після `build.py` місто, телефон, години й адреса підставляються у видимий текст, title, description, схему, а geo-теги з'являються. Поки поле порожнє, відповідні фрагменти просто не виводяться, вигаданих даних у схемі немає.
 3. **Жовті плейсхолдери на головній** (їх треба замінити реальними даними руками в `index.html` або в `tools/source-single-page.html` і перезібрати): ціни `[$X–$Y]` та одиниці в трьох картках, дві бокові акції та умови $25 Off, рейтинг `[4.9]`/`[XXX]`, три відгуки, команда (фото, імена, описи), список районів, карта (вставити iframe), номер ліцензії.
 4. **Форма.** У `script.js` функція `sendRequest` поки лише імітує відправку, підключіть справжній endpoint.

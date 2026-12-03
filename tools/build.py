@@ -14,7 +14,7 @@ import sys
 
 # ───────────────────────── CONFIG: fill these in ─────────────────────────
 CONFIG = dict(
-    DOMAIN="https://www.example.com",   # SET FIRST: real domain, no trailing slash
+    DOMAIN="https://drainsquadplumbing.ca",   # SET FIRST: real domain, no trailing slash
     BRAND="Drain Squad Plumber",
     CITY="",                # e.g. "Calgary". Leave empty until known: pages then omit "in <city>"
     GEO_PLACENAME="",       # e.g. "Calgary, Alberta, Canada"  (geo.placename)

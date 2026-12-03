@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 _m = re.search(r'<link rel="canonical" href="(https?://[^"/]+)/"', open(os.path.join(ROOT, "index.html"), encoding="utf-8").read())
-D = _m.group(1) if _m else "https://www.example.com"
+D = _m.group(1) if _m else "https://drainsquadplumbing.ca"
 
 pages = [f for f in sorted(os.listdir(ROOT)) if f.endswith(".html")]
 VOID = {"meta", "link", "img", "br", "hr", "input", "use", "path", "circle", "rect", "ellipse", "source"}
